@@ -1,0 +1,72 @@
+[
+  {
+    "id": "cp-1",
+    "workflowId": "test-wf-id",
+    "stepIndex": 2,
+    "state": {
+      "storyId": "US-1234"
+    },
+    "timestamp": 1779779400628,
+    "status": "saved"
+  },
+  {
+    "id": "cp-1",
+    "workflowId": "test-wf-id",
+    "stepIndex": 2,
+    "state": {
+      "storyId": "US-1234"
+    },
+    "timestamp": 1779779417369,
+    "status": "saved"
+  },
+  {
+    "id": "cp-1",
+    "workflowId": "test-wf-id",
+    "stepIndex": 2,
+    "state": {
+      "storyId": "US-1234"
+    },
+    "timestamp": 1780119294599,
+    "status": "saved"
+  },
+  {
+    "id": "cp-1",
+    "workflowId": "test-wf-id",
+    "stepIndex": 2,
+    "state": {
+      "storyId": "US-1234"
+    },
+    "timestamp": 1780119563032,
+    "status": "saved"
+  },
+  {
+    "id": "cp-1",
+    "workflowId": "test-wf-id",
+    "stepIndex": 2,
+    "state": {
+      "storyId": "US-1234"
+    },
+    "timestamp": 1780119649336,
+    "status": "saved"
+  },
+  {
+    "id": "cp-1",
+    "workflowId": "test-wf-id",
+    "stepIndex": 2,
+    "state": {
+      "storyId": "US-1234"
+    },
+    "timestamp": 1780119848791,
+    "status": "saved"
+  },
+  {
+    "id": "cp-1",
+    "workflowId": "test-wf-id",
+    "stepIndex": 2,
+    "state": {
+      "storyId": "US-1234"
+    },
+    "timestamp": 1780119962022,
+    "status": "saved"
+  }
+]

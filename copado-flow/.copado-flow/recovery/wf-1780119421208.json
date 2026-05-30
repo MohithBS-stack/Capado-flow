@@ -1,0 +1,151 @@
+[
+  {
+    "id": "cp-wf-1780119421208-0",
+    "workflowId": "wf-1780119421208",
+    "stepIndex": 0,
+    "state": {
+      "completedResults": []
+    },
+    "timestamp": 1780119421208,
+    "status": "saved"
+  },
+  {
+    "id": "cp-wf-1780119421208-1",
+    "workflowId": "wf-1780119421208",
+    "stepIndex": 1,
+    "state": {
+      "completedResults": [
+        {
+          "status": "success",
+          "output": "Show current user story",
+          "data": {
+            "id": "US-1234",
+            "name": "Lead Scoring Feature",
+            "status": "In Progress",
+            "environment": "DEV",
+            "pipeline": "Main Pipeline",
+            "components": [
+              "ApexClass/LeadScoring.cls",
+              "ApexClass/LeadScoringTest.cls",
+              "CustomObject/Lead.object",
+              "Layout/Lead-Lead Layout.layout",
+              "ApexTrigger/LeadScoringTrigger.trigger",
+              "CustomField/Lead.Score__c.field"
+            ]
+          },
+          "duration": 1509
+        }
+      ]
+    },
+    "timestamp": 1780119422719,
+    "status": "saved"
+  },
+  {
+    "id": "cp-wf-1780119421208-2",
+    "workflowId": "wf-1780119421208",
+    "stepIndex": 2,
+    "state": {
+      "completedResults": [
+        {
+          "status": "success",
+          "output": "Show current user story",
+          "data": {
+            "id": "US-1234",
+            "name": "Lead Scoring Feature",
+            "status": "In Progress",
+            "environment": "DEV",
+            "pipeline": "Main Pipeline",
+            "components": [
+              "ApexClass/LeadScoring.cls",
+              "ApexClass/LeadScoringTest.cls",
+              "CustomObject/Lead.object",
+              "Layout/Lead-Lead Layout.layout",
+              "ApexTrigger/LeadScoringTrigger.trigger",
+              "CustomField/Lead.Score__c.field"
+            ]
+          },
+          "duration": 1509
+        },
+        {
+          "status": "success",
+          "output": "Commit metadata changes",
+          "data": {
+            "status": "success",
+            "commitId": "a1b2c3d4",
+            "filesCommitted": [
+              "ApexClass/LeadScoring.cls",
+              "ApexClass/LeadScoringTest.cls",
+              "CustomObject/Lead.object",
+              "Layout/Lead-Lead Layout.layout",
+              "ApexTrigger/LeadScoringTrigger.trigger",
+              "CustomField/Lead.Score__c.field"
+            ],
+            "message": "auto"
+          },
+          "duration": 3005
+        }
+      ]
+    },
+    "timestamp": 1780119425725,
+    "status": "saved"
+  },
+  {
+    "id": "cp-wf-1780119421208-3",
+    "workflowId": "wf-1780119421208",
+    "stepIndex": 3,
+    "state": {
+      "completedResults": [
+        {
+          "status": "success",
+          "output": "Show current user story",
+          "data": {
+            "id": "US-1234",
+            "name": "Lead Scoring Feature",
+            "status": "In Progress",
+            "environment": "DEV",
+            "pipeline": "Main Pipeline",
+            "components": [
+              "ApexClass/LeadScoring.cls",
+              "ApexClass/LeadScoringTest.cls",
+              "CustomObject/Lead.object",
+              "Layout/Lead-Lead Layout.layout",
+              "ApexTrigger/LeadScoringTrigger.trigger",
+              "CustomField/Lead.Score__c.field"
+            ]
+          },
+          "duration": 1509
+        },
+        {
+          "status": "success",
+          "output": "Commit metadata changes",
+          "data": {
+            "status": "success",
+            "commitId": "a1b2c3d4",
+            "filesCommitted": [
+              "ApexClass/LeadScoring.cls",
+              "ApexClass/LeadScoringTest.cls",
+              "CustomObject/Lead.object",
+              "Layout/Lead-Lead Layout.layout",
+              "ApexTrigger/LeadScoringTrigger.trigger",
+              "CustomField/Lead.Score__c.field"
+            ],
+            "message": "auto"
+          },
+          "duration": 3005
+        },
+        {
+          "status": "success",
+          "output": "Promote to UAT with validation",
+          "data": {
+            "status": "success",
+            "promotionId": "prm-tkpqg",
+            "jobExecutionId": "job-h4du1"
+          },
+          "duration": 7010
+        }
+      ]
+    },
+    "timestamp": 1780119432737,
+    "status": "saved"
+  }
+]

@@ -1,0 +1,205 @@
+openapi: "3.0.3"
+info:
+  title: copado-flow MCP Server API
+  version: "1.0.0"
+  description: |
+    Model Context Protocol server for copado-flow.
+    Exposes Copado DevOps operations as RESTful endpoints.
+    PROD deployments are blocked via this API for safety.
+  contact:
+    name: copado-flow team
+
+servers:
+  - url: http://localhost:3100
+    description: Local MCP server
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: healthCheck
+      responses:
+        "200":
+          description: Server is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: copado-flow-mcp
+                  version:
+                    type: string
+                    example: "1.0.0"
+
+  /capabilities:
+    get:
+      summary: Capability discovery
+      operationId: getCapabilities
+      responses:
+        "200":
+          description: List of available endpoints
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  endpoints:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        path:
+                          type: string
+                        methods:
+                          type: array
+                          items:
+                            type: string
+                        description:
+                          type: string
+
+  /copado/story:
+    get:
+      summary: Get current user story
+      operationId: getStory
+      responses:
+        "200":
+          description: Current story context
+    post:
+      summary: Set or list stories
+      operationId: manageStory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action:
+                  type: string
+                  enum: [set, list]
+                storyId:
+                  type: string
+      responses:
+        "200":
+          description: Story operation result
+
+  /copado/commit:
+    post:
+      summary: Commit metadata changes
+      operationId: commit
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  description: Commit message
+                files:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: Commit result
+
+  /copado/test:
+    post:
+      summary: Run test suite
+      operationId: runTests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                suite:
+                  type: string
+                  description: Test suite name
+                classes:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: Test execution result
+
+  /copado/promote:
+    post:
+      summary: Promote to environment
+      operationId: promote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [env]
+              properties:
+                env:
+                  type: string
+                  enum: [DEV, UAT, STAGING, PROD]
+                validateOnly:
+                  type: boolean
+                  default: false
+      responses:
+        "200":
+          description: Promotion result
+
+  /copado/deploy:
+    post:
+      summary: Deploy to environment
+      operationId: deploy
+      description: |
+        Deploy to a target environment.
+        ⚠️ PROD deployments are blocked via MCP — returns 403.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [env]
+              properties:
+                env:
+                  type: string
+                  enum: [DEV, UAT, STAGING]
+      responses:
+        "200":
+          description: Deployment result
+        "403":
+          description: PROD deployment blocked
+
+  /copado/status:
+    get:
+      summary: Get pipeline status
+      operationId: getStatus
+      responses:
+        "200":
+          description: Pipeline status
+
+  /copado/intent:
+    post:
+      summary: Parse natural language intent
+      operationId: parseIntent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [input]
+              properties:
+                input:
+                  type: string
+                  description: Natural language instruction
+      responses:
+        "200":
+          description: Parsed intent

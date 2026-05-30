@@ -1,0 +1,83 @@
+{
+  "name": "copado-flow",
+  "version": "1.0.0",
+  "description": "AI-powered conversational CLI for Copado DevOps. Natural language DevOps — no commands to memorize.",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "copado-flow": "./bin/run.js"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/commands/**/*.ts --format esm --clean",
+    "dev": "node --experimental-specifier-resolution=node --loader ts-node/esm src/index.ts",
+    "test": "jest --coverage",
+    "test:unit": "jest --testPathPattern=tests/unit",
+    "test:integration": "jest --testPathPattern=tests/integration",
+    "lint": "eslint src/ --ext .ts,.tsx",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build",
+    "demo": "node --experimental-specifier-resolution=node --loader ts-node/esm src/commands/demo.ts"
+  },
+  "keywords": [
+    "copado",
+    "devops",
+    "cli",
+    "ai",
+    "natural-language",
+    "salesforce",
+    "pipeline",
+    "deployment"
+  ],
+  "author": "copado-flow team",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@oclif/core": "^4.2.0",
+    "@oclif/plugin-help": "^6.2.0",
+    "axios": "^1.7.0",
+    "bottleneck": "^2.19.5",
+    "chalk": "^5.3.0",
+    "conf": "^13.0.0",
+    "eventemitter3": "^5.0.1",
+    "ink": "^5.1.0",
+    "ink-spinner": "^5.0.0",
+    "ink-text-input": "^6.0.0",
+    "ora": "^8.0.0",
+    "react": "^18.3.0",
+    "uuid": "^10.0.0",
+    "yoga-wasm-web": "~0.3.3"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.3.0",
+    "@types/uuid": "^10.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "rimraf": "^5.0.0",
+    "ts-jest": "^29.2.0",
+    "ts-node": "^10.9.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.5.0"
+  },
+  "oclif": {
+    "bin": "copado-flow",
+    "dirname": "copado-flow",
+    "commands": "./dist/commands",
+    "topicSeparator": " ",
+    "plugins": [
+      "@oclif/plugin-help"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "SKILL.md",
+    "README.md"
+  ]
+}

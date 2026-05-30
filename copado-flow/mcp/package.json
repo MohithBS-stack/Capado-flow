@@ -1,0 +1,13 @@
+{
+  "name": "copado-flow-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for copado-flow — exposes Copado DevOps operations as Model Context Protocol endpoints",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

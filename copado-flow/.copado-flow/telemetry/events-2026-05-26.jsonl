@@ -1,0 +1,2 @@
+{"event":"workflow_execution","properties":{"workflowId":"wf-1779779646115","intentType":"DEPLOY_WORKFLOW","steps":4,"success":true,"duration":23570},"timestamp":1779779669687,"sessionId":"s-1779779645945-p42y"}
+{"event":"command_execution","properties":{"duration":23574},"timestamp":1779779669687,"sessionId":"s-1779779645945-p42y"}

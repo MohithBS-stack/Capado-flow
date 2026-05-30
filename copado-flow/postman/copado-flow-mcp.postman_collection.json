@@ -1,0 +1,170 @@
+{
+  "info": {
+    "_postman_id": "copado-flow-mcp",
+    "name": "copado-flow MCP Server",
+    "description": "API collection for the copado-flow MCP server",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3100"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Capabilities",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/capabilities"
+      }
+    },
+    {
+      "name": "Get Current Story",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/copado/story"
+      }
+    },
+    {
+      "name": "Set Active Story",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/story",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"action\": \"set\", \"storyId\": \"US-1234\" }"
+        }
+      }
+    },
+    {
+      "name": "List Stories",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/story",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"action\": \"list\" }"
+        }
+      }
+    },
+    {
+      "name": "Commit Changes",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/commit",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"message\": \"feat: lead scoring (US-1234)\" }"
+        }
+      }
+    },
+    {
+      "name": "Run Tests (Suite)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/test",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"suite\": \"smoke\" }"
+        }
+      }
+    },
+    {
+      "name": "Run Tests (Classes)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/test",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"classes\": [\"LeadScoring.cls\"] }"
+        }
+      }
+    },
+    {
+      "name": "Promote to UAT",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/promote",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"env\": \"UAT\", \"validateOnly\": true }"
+        }
+      }
+    },
+    {
+      "name": "Deploy to UAT",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/deploy",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"env\": \"UAT\" }"
+        }
+      }
+    },
+    {
+      "name": "Deploy to PROD (Blocked)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/deploy",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"env\": \"PROD\" }"
+        }
+      }
+    },
+    {
+      "name": "Pipeline Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/copado/status"
+      }
+    },
+    {
+      "name": "Parse Intent",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/copado/intent",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"input\": \"deploy my feature to UAT\" }"
+        }
+      }
+    }
+  ]
+}

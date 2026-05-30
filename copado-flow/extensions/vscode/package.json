@@ -1,0 +1,76 @@
+{
+  "name": "copado-flow-vscode",
+  "displayName": "copado-flow",
+  "description": "VS Code extension for copado-flow — AI-powered Copado DevOps",
+  "version": "1.0.0",
+  "publisher": "copado-flow",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "workspaceContains:.copado-flow.json"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copado-flow.deploy",
+        "title": "copado-flow: Deploy to Environment"
+      },
+      {
+        "command": "copado-flow.promote",
+        "title": "copado-flow: Promote User Story"
+      },
+      {
+        "command": "copado-flow.test",
+        "title": "copado-flow: Run Tests"
+      },
+      {
+        "command": "copado-flow.status",
+        "title": "copado-flow: Pipeline Status"
+      },
+      {
+        "command": "copado-flow.chat",
+        "title": "copado-flow: AI Chat"
+      },
+      {
+        "command": "copado-flow.demo",
+        "title": "copado-flow: Run Demo"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "copado-flow",
+          "title": "copado-flow",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "copado-flow": [
+        {
+          "id": "copado-flow.stories",
+          "name": "Story Explorer"
+        },
+        {
+          "id": "copado-flow.pipeline",
+          "name": "Pipeline Dashboard"
+        },
+        {
+          "id": "copado-flow.actions",
+          "name": "Deploy Actions"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.5.0"
+  }
+}
